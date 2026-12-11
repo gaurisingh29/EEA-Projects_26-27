@@ -195,3 +195,49 @@ Using the conductivities from the three-parameter fit:
 E₁ = J/σ₁ = 10.764990 V/m
 
 E₂ = J/σ₂ = 76.849201 V/m
+
+
+Part D
+
+## Part D: Predict, then check
+
+### Prediction
+
+I predicted that doubling the probe noise would approximately
+double the spread of the estimated conductivity σ₁.
+
+### Simulation
+
+I used the three-parameter offset fit as the true model and
+generated 500 fake datasets by adding random noise to the
+predicted voltages. I repeated the process with twice the
+original noise.
+
+For each dataset, I estimated σ₁ using least squares and
+calculated the standard deviation of the 500 estimates.
+
+### Results
+
+| Quantity | Original noise | Doubled noise |
+|---|---:|---:|
+| Noise standard deviation (V) | 0.005 | 0.010 |
+| Conductivity spread (S/m) | 0.02314647 | 0.04617853 |
+
+The ratio of the two spreads is:
+
+$$
+\frac{0.04617853}{0.02314647} = 1.995057
+$$
+
+### Conclusion
+
+The conductivity spread increased by a factor of 1.995,
+which is very close to my predicted factor of 2.
+
+The small difference may be due to the finite number of
+random simulations and the nonlinear relationship between
+conductivity and resistivity.
+
+I learned that doubling the measurement noise does not
+double the conductivity itself, but approximately doubles
+the uncertainty in its estimated value.
